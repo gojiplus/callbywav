@@ -10,3 +10,10 @@ htmlcov/
 docs/_build/
 docs/generated/
 .DS_Store
+
+# Local research inputs
+/acoustic_rpc_kit.zip
+/acoustic_rpc_v0.2.md
+
+# Local interpreter selection
+/.python-version

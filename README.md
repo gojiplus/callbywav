@@ -9,8 +9,8 @@ its answer the same way. Both sides agree on the function signature first.
 
 Use it when the waveform has to carry the whole message. If you can send
 ordinary data alongside the audio, a JSON request with file attachments
-is simpler and usually smaller. This experimental implementation of
-[Acoustic RPC](https://github.com/gojiplus/callbywav/blob/main/acoustic_rpc_v0.2.md) works with intact digital files.
+is simpler and usually smaller. Call by WAV currently requires intact
+digital files.
 
 In [the repeat example](https://github.com/gojiplus/callbywav/blob/main/examples/repeat.py), a short sound means “forward,”
 an integer says how many copies to make, and a recording supplies the phrase.
@@ -230,14 +230,11 @@ make ci-docker
 ```
 
 The tests compare both requests and replies against the supplied WAVs,
-check the published control bytes, and exercise corruption, wrong reply IDs,
-strict types and speech isolation. The [draft](https://github.com/gojiplus/callbywav/blob/main/acoustic_rpc_v0.2.md) defines
-the format. The [original kit](https://github.com/gojiplus/callbywav/blob/main/acoustic_rpc_kit.zip) supplies the reference
-codec, tone table, digit recognizer and fixtures. The package reads the
-frozen tone table and compiles routes from annotations using Pydantic.
+check the control bytes, and exercise corruption, wrong reply IDs,
+strict types and speech isolation. The package reads a fixed tone table
+and compiles routes from annotations using Pydantic.
 
-The original kit pins older dependencies. Use this checkout and its lockfile
-for the current examples. Use only trusted local files. The checksum detects damage. It provides no
+Use only trusted local files. The checksum detects damage. It provides no
 authentication or replay protection. This profile expects intact samples
 starting at sample zero. Gain changes, added leading silence and lossy
 compression can break decoding. There is no microphone transport, language
