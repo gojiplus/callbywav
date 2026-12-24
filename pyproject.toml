@@ -14,7 +14,7 @@ dependencies = [
     "pydantic>=2.10,<3",
     "cbor2>=5.9,<7",
     "jsonschema>=4.23,<5",
-    "typing-extensions>=4.12",
+    "typing-extensions>=4.12.2",
 ]
 
 keywords = ["audio", "rpc", "wav", "serialization"]
