@@ -1,0 +1,97 @@
+[build-system]
+requires = ["uv_build>=0.12.5,<0.14"]
+build-backend = "uv_build"
+
+[project]
+name = "callbywav"
+version = "0.2.0.dev0"
+description = "Send typed Python function calls and replies as WAV files"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.13"
+dependencies = [
+    "pydantic>=2.10,<3",
+    "cbor2>=5.9,<7",
+    "jsonschema>=4.23,<5",
+    "typing-extensions>=4.12",
+]
+
+keywords = ["audio", "rpc", "wav", "serialization"]
+classifiers = ["Topic :: Multimedia :: Sound/Audio", "Development Status :: 3 - Alpha", "Intended Audience :: Developers", "Programming Language :: Python :: 3"]
+authors = [{name = "Gaurav Sood"}]
+
+[project.urls]
+Issues = "https://github.com/gojiplus/callbywav/issues"
+Documentation = "https://github.com/gojiplus/callbywav/tree/main/docs"
+Changelog = "https://github.com/gojiplus/callbywav/blob/main/CHANGELOG.md"
+Repository = "https://github.com/gojiplus/callbywav"
+Homepage = "https://github.com/gojiplus/callbywav"
+
+[project.optional-dependencies]
+speech = ["pocketsphinx>=5.1.1,<6"]
+
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+minversion = "8"
+testpaths = ["tests"]
+log_level = "INFO"
+xfail_strict = true
+filterwarnings = ["error"]
+addopts = ["-ra", "--strict-config", "--strict-markers"]
+
+[tool.coverage.run]
+source = ["src"]
+
+[tool.preen]
+
+[tool.ruff]
+line-length = 88
+target-version = "py313"
+
+[tool.ruff.lint]
+external = ["DOC"]
+select = [
+    "E", "W", "F", "I", "B", "C4", "UP", "N", "D", "S", "SIM", "T20", "PT", "RUF",
+    "PTH", "RET", "PIE", "FURB", "PERF", "DTZ", "LOG", "G", "TC", "FLY",
+    "RSE", "SLOT", "FA", "A", "EXE", "ICN", "PGH", "PLE", "ARG", "SLF",
+]
+# D203/D213: the google convention the fleet standard picks. W191/D206/D300:
+# ruff's own docs list these as always incompatible with `ruff format`, which
+# the standard also runs.
+ignore = ["D203", "D213", "W191", "D206", "D300"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "D", "ARG", "SLF"]
+"docs/**" = ["D"]
+"examples/**" = ["T201"]
+"tests/test_readme.py" = ["S102"]
+
+[tool.pyright]
+include = ["src"]
+typeCheckingMode = "standard"
+
+[tool.pydoclint]
+style = "google"
+arg-type-hints-in-docstring = false
+check-return-types = false
+check-yield-types = false
+check-class-attributes = false
+allow-init-docstring = true
+exclude = '\.venv|tests|docs'
+
+[tool.codespell]
+builtin = "clear,rare,en-GB_to_en-US"
+
+[tool.uv.build-backend]
+module-name = "callbywav"
+
+[dependency-groups]
+docs = ["sphinx>=8", "furo", "myst-parser", "sphinx-copybutton", "py-canon @ git+https://github.com/gojiplus/py-canon@v1"]
+test = ["pytest>=8", "pytest-cov>=6"]
+dev = [{include-group = "test"}, "ruff>=0.14", "pyright>=1.1.390", "pre-commit>=4"]

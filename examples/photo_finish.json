@@ -1,0 +1,106 @@
+{
+  "profile": "AR02-F16",
+  "routes": {
+    "/photo-finish": {
+      "inputs": [
+        {
+          "accept": [
+            "CLIP"
+          ],
+          "codes": [],
+          "error": "fields",
+          "id": 1,
+          "name": "left",
+          "rules": {
+            "format": "binary",
+            "type": "string"
+          },
+          "sounds": [],
+          "speech": null
+        },
+        {
+          "accept": [
+            "CLIP"
+          ],
+          "codes": [],
+          "error": "fields",
+          "id": 2,
+          "name": "right",
+          "rules": {
+            "format": "binary",
+            "type": "string"
+          },
+          "sounds": [],
+          "speech": null
+        },
+        {
+          "accept": [
+            "VALUE"
+          ],
+          "codes": [],
+          "error": "fields",
+          "id": 3,
+          "name": "target_ms",
+          "rules": {
+            "maximum": 60000,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "sounds": [],
+          "speech": null
+        }
+      ],
+      "operation": 1,
+      "outputs": [
+        {
+          "accept": [
+            "VALUE"
+          ],
+          "codes": [],
+          "error": "fields",
+          "id": 1,
+          "name": "winner",
+          "rules": {
+            "enum": [
+              "left",
+              "right",
+              "tie"
+            ],
+            "type": "string"
+          },
+          "sounds": [],
+          "speech": null
+        },
+        {
+          "accept": [
+            "VALUE"
+          ],
+          "codes": [],
+          "error": "fields",
+          "id": 2,
+          "name": "left_samples",
+          "rules": {
+            "type": "integer"
+          },
+          "sounds": [],
+          "speech": null
+        },
+        {
+          "accept": [
+            "VALUE"
+          ],
+          "codes": [],
+          "error": "fields",
+          "id": 3,
+          "name": "right_samples",
+          "rules": {
+            "type": "integer"
+          },
+          "sounds": [],
+          "speech": null
+        }
+      ]
+    }
+  },
+  "schema_id": 10
+}
