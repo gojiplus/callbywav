@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/gojiplus/callbywav/actions/workflows/ci.yml/badge.svg)](https://github.com/gojiplus/callbywav/actions/workflows/ci.yml)
 [![Docs](https://github.com/gojiplus/callbywav/actions/workflows/docs.yml/badge.svg)](https://gojiplus.github.io/callbywav/)
+
 [Documentation](https://gojiplus.github.io/callbywav/) · [API reference](https://gojiplus.github.io/callbywav/api.html)
 
 <!-- SPHINX-START -->
