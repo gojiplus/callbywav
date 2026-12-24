@@ -23,7 +23,7 @@ authors = [{name = "Gaurav Sood"}]
 
 [project.urls]
 Issues = "https://github.com/gojiplus/callbywav/issues"
-Documentation = "https://github.com/gojiplus/callbywav/tree/main/docs"
+Documentation = "https://gojiplus.github.io/callbywav/"
 Changelog = "https://github.com/gojiplus/callbywav/blob/main/CHANGELOG.md"
 Repository = "https://github.com/gojiplus/callbywav"
 Homepage = "https://github.com/gojiplus/callbywav"
