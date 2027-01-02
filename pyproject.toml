@@ -9,12 +9,12 @@ description = "Send typed Python function calls and replies as WAV files"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
-requires-python = ">=3.13"
+requires-python = ">=3.14"
 dependencies = [
-    "pydantic>=2.10,<3",
+    "pydantic>=2.12.0,<3",
     "cbor2>=5.9,<7",
     "jsonschema>=4.23,<5",
-    "typing-extensions>=4.12.2",
+    "typing-extensions>=4.14.1",
 ]
 
 keywords = ["audio", "rpc", "wav", "serialization"]
@@ -49,7 +49,7 @@ source = ["src"]
 
 [tool.ruff]
 line-length = 88
-target-version = "py313"
+target-version = "py314"
 
 [tool.ruff.lint]
 external = ["DOC"]

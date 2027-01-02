@@ -1,14 +1,16 @@
 """Compile typed functions into local Acoustic RPC v0.2 routes."""
 
-from collections.abc import Mapping
 from dataclasses import dataclass
 from inspect import Parameter
 from pathlib import Path
-from typing import Annotated, Any, cast, get_args, get_origin
+from typing import TYPE_CHECKING, Annotated, Any, cast, get_args, get_origin
 
 from pydantic import TypeAdapter, ValidationError
 
 from . import wire
+
+if TYPE_CHECKING:
+    from collections.abc import Mapping
 
 MODES = ("VALUE", "ENUM", "SOUND", "SPEECH", "CLIP")
 
