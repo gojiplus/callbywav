@@ -24,7 +24,7 @@ field goes to a speech recognizer. Both requests produce the same reply.
 
 ## Your first call
 
-Install the package from GitHub with Python 3.13 or newer and Git. The examples
+Install the package from GitHub with Python 3.14 or newer and Git. The examples
 below use the repository checkout.
 
 ```sh
@@ -69,10 +69,10 @@ From this folder with [uv](https://docs.astral.sh/uv/), run any of these
 commands. The first run installs the dependencies. Processing runs locally.
 
 ```sh
-uv run --python 3.13 python examples/repeat.py
-uv run --python 3.13 --extra speech python examples/repeat.py --speech
-uv run --python 3.13 python examples/parcel.py
-uv run --python 3.13 python examples/boomerang.py --save boomerang.wav
+uv run --python 3.14 python examples/repeat.py
+uv run --python 3.14 --extra speech python examples/repeat.py --speech
+uv run --python 3.14 python examples/parcel.py
+uv run --python 3.14 python examples/boomerang.py --save boomerang.wav
 ```
 
 Add `--save build/exact` to the first command to write the request, reply,
@@ -230,7 +230,7 @@ returns an error WAV. Receiving it raises `RejectedError` with the error code.
 ## Verify the implementation
 
 ```sh
-uv run --python 3.13 --all-extras make check
+uv run --python 3.14 --all-extras make check
 make ci-docker
 ```
 
